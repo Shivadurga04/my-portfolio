@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHIVA DURGA KALADI — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --text-color: #0f172a;
+      --muted-text-color: #64748b;
+      --primary-color: #14b8a6;
+      --secondary-color: #38bdf8;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+      --gradient-start: var(--primary-color);
+      --gradient-end: var(--secondary-color);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Navigation */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      position: relative;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+      color: white;
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    }
+
+    .brand-name h1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-color);
+    }
+
+    .brand-name p {
+      font-size: 14px;
+      color: var(--muted-text-color);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      position: relative;
+      text-decoration: none;
+      color: var(--muted-text-color);
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-color);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--primary-color);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+    
+    .nav-link.active {
+        color: var(--text-color);
+    }
+    
+    /* Hamburger Menu */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 21px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 10;
+    }
+    
+    .menu-toggle span {
+      display: block;
+      height: 3px;
+      width: 100%;
+      background-color: var(--text-color);
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+    
+    .menu-toggle.active span:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+    
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+    
+    .menu-toggle.active span:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+    
+    /* Buttons */
+    .btn {
+        display: inline-block;
+        padding: 12px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary {
+        background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+        color: white;
+    }
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(20, 184, 166, 0.2), 0 4px 6px -2px rgba(20, 184, 166, 0.1);
+    }
+     .btn-secondary {
+        border: 1px solid var(--border-color);
+        color: var(--text-color);
+        background-color: white;
+     }
+    .btn-secondary:hover {
+        background-color: #f1f5f9;
+        transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+        text-align: center;
+        padding: 80px 0;
+    }
+    .hero h1 {
+        font-size: 56px;
+        font-weight: 800;
+        line-height: 1.2;
+    }
+    .gradient-text {
+        background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+        max-width: 600px;
+        margin: 24px auto 0;
+        font-size: 18px;
+        color: var(--muted-text-color);
+        line-height: 1.6;
+    }
+    .hero-cta {
+        margin-top: 40px;
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+    }
+    
+    /* Footer */
+    .footer {
+        padding: 32px 0;
+        text-align: center;
+        border-top: 1px solid var(--border-color);
+        margin-top: 80px;
+        color: var(--muted-text-color);
+    }
+    
+    /* Animations */
+    .fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+      opacity: 0;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .menu-toggle {
+            display: flex;
+        }
+        
+        .nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 70%;
+            height: 100vh;
+            background-color: var(--card-bg);
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding-top: 100px;
+            gap: 30px;
+            transition: right 0.3s ease;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 5;
+        }
+        
+        .nav.active {
+            right: 0;
+        }
+        
+        .nav-link {
+            font-size: 18px;
+            padding: 10px 0;
+        }
+        
+        .header .btn-primary { 
+            display: none; 
+        }
+        
+        .hero h1 { 
+            font-size: 40px; 
+        }
+        .hero p { 
+            font-size: 16px; 
+        }
+        
+        .hero-cta {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .btn {
+            width: 200px;
+            text-align: center;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .brand-name h1 {
+            font-size: 16px;
+        }
+        
+        .brand-name p {
+            font-size: 12px;
+        }
+        
+        .hero h1 {
+            font-size: 32px;
+        }
+        
+        .nav {
+            width: 85%;
+        }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <a href="./index.html" class="brand">
+        <div class="brand-logo">SK</div>
+        <div class="brand-name">
+          <h1>SHIVA DURGA KALADI</h1>
+          <p>Aspiring Web Developer</p>
+        </div>
+      </a>
+      
+      <button class="menu-toggle" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <nav class="nav">
+        <a href="./index.html" class="nav-link active">Home</a>
+        <a href="./about.html" class="nav-link">About</a>
+        <a href="./projects.html" class="nav-link">Projects</a>
+        <a href="./contact.html" class="nav-link">Contact</a>
+      </nav>
+      
+      <a href="https://in.docworkspace.com/d/sIBOmpfbFAcnDzsYG" target="_blank" class="btn btn-primary">
+        View Resume
+      </a>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="hero">
+      <h1 class="fade-in-up" style="animation-delay: 0.1s;">
+        Hi, I'm <span class="gradient-text">Shiva Durga</span>.
+      </h1>
+      <p class="fade-in-up" style="animation-delay: 0.3s;">
+        A passionate learner exploring the worlds of Java, HTML, and CSS. I thrive on solving problems and building beautiful, user-friendly web experiences.
+      </p>
+      <div class="hero-cta fade-in-up" style="animation-delay: 0.5s;">
+        <a href="./projects.html" class="btn btn-primary" style="padding: 14px 28px;">See My Work</a>
+        <a href="./contact.html" class="btn btn-secondary" style="padding: 14px 28px;">Get In Touch</a>
+      </div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© <span id="year"></span> Shiva Durga Kaladi. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // Mobile menu functionality
+    const menuToggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav');
+    
+    menuToggle.addEventListener('click', () => {
+        nav.classList.toggle('active');
+        menuToggle.classList.toggle('active');
+    });
+    
+    // Close menu when clicking on a link
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            nav.classList.remove('active');
+            menuToggle.classList.remove('active');
+        });
+    });
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!nav.contains(e.target) && !menuToggle.contains(e.target)) {
+            nav.classList.remove('active');
+            menuToggle.classList.remove('active');
+        }
+    });
+  </script>
+</body>
+</html>
